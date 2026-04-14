@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TODO</title>
+
+<!--
+叫瀏覽器先跟"https://fonts.googleapis.com"這個伺服器建立連線，速度比較快，純粹效能優化
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<!--
+叫瀏覽器去載入字型
+-->
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="title-row">
+        <h1>TODO</h1>
+        <span class="counter"><span id="remaining">0</span> 件待辦</span>
+      </div>
+      <div class="input-row">
+        <!-- autucomplete : 自動完成行為，在此不關的話會跳出輸入過的content下拉選單，預先關掉 -->
+        <input type="text" id="todoInput" placeholder="新增待辦事項..." autocomplete="off">
+        <!-- aria-label是無障礙設計，螢幕閱讀器會唸「新增」而不是「+」-->
+        <button id="addBtn" aria-label="新增">+</button>
+      </div>
+    </header>
+
+    <nav class="filters">
+      <button class="filter active" data-filter="all">全部</button>
+      <button class="filter" data-filter="active">進行中</button>
+      <button class="filter" data-filter="completed">已完成</button>
+    </nav>
+
+    <ul id="todoList"></ul>
+
+    <div id="emptyState" class="empty-state hidden">
+      <span>什麼都沒有 ✦</span>
+      <span>趕快新增一個待辦事項吧！</span>
+    </div>
+  </div>
+
+  <script src="appLue.js"></script>
+</body>
+</html>
